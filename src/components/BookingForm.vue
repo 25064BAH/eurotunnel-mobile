@@ -49,10 +49,7 @@ async function submitBooking() {
 </script>
 
 <template>
-  <form
-    @submit.prevent="submitBooking"
-    class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-700 p-5 space-y-4 transition-colors"
-  >
+  <form @submit.prevent="submitBooking" class="space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
