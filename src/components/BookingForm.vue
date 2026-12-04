@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { addBooking } from "../services/store";
 import { useI18n } from "../services/crossingState";
 
@@ -13,24 +13,25 @@ const props = defineProps({
 const emit = defineEmits(["created"]);
 const { t } = useI18n();
 
+// Date par défaut : aujourd'hui
 const departureDate = ref(new Date().toISOString().split("T")[0]);
-const departureTime = ref("10:30");
+// Heure par défaut : 14:00
+const departureTime = ref("14:00");
 const vehicleType = ref("Voiture");
 const passengers = ref(2);
 const flexiplus = ref(false);
 const errorMsg = ref("");
 const isSubmitting = ref(false);
 
-const slots = ["07:00", "08:30", "09:30", "11:00", "14:00", "17:30", "20:00"];
-
 async function submitBooking() {
   errorMsg.value = "";
-  if (!departureDate.value) {
-    errorMsg.value = "Veuillez choisir une date de départ.";
+  
+  if (!departureDate.value || !departureTime.value) {
+    errorMsg.value = "Veuillez choisir une date et une heure de départ.";
     return;
   }
 
-  // Validation côté client (le serveur revalidera)
+  // Validation temporelle de base (le serveur fera le reste)
   const today = new Date();
   today.setHours(0,0,0,0);
   if (new Date(departureDate.value) < today) {
@@ -70,7 +71,7 @@ async function submitBooking() {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Date -->
       <div>
-        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
           Date de l'aller
         </label>
         <div class="relative">
@@ -85,24 +86,20 @@ async function submitBooking() {
         </div>
       </div>
 
-      <!-- Heure -->
+      <!-- Heure libre -->
       <div>
-        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
           Heure de l'aller
         </label>
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
-          <select
+          <input
+            type="time"
             v-model="departureTime"
-            class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none transition-colors"
-          >
-            <option v-for="slot in slots" :key="slot" :value="slot">{{ slot }}</option>
-          </select>
-          <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </div>
+            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+          />
         </div>
       </div>
     </div>
@@ -110,7 +107,7 @@ async function submitBooking() {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Passagers -->
       <div>
-        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Passagers</label>
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Passagers (1-9)</label>
         <div class="relative flex items-center">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
