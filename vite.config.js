@@ -1,10 +1,6 @@
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import tailwindcss from '@tailwindcss/vite' // 1. Importer le plugin
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    tailwindcss(), // 2. Ajouter le plugin ici
-  ],
-})
+  plugins: [vue()],
+});
